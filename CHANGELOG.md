@@ -2,6 +2,7 @@
 
 Newest first. Each update of the page is one version. Times are Taiwan time (UTC+8).
 
+- V21 | 2026-12-23 20:24 | Added JPG and PNG: photos and screenshots are read with OCR and can be put in order by dragging or by date taken, then come out as one .md, one section per image; Chinese OCR text (photos and scanned PDFs) no longer has spaces between characters.
 - V20 | 2026-12-05 21:47 | The Excel reader SheetJS goes from 0.18.5 to 0.20.3, which fixes two known security flaws (CVE-2023-30533, CVE-2024-22363); it now loads from cdn.sheetjs.com, still pinned and checked with Subresource Integrity. Output unchanged.
 - V19 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
 - V18 | 2026-11-25 09:01 | The five converter libraries are checked with Subresource Integrity, so the early connection to jsDelivr is now reused (one connection fewer per visit); the file list is cleared with replaceChildren() instead of innerHTML. Layout and output unchanged.

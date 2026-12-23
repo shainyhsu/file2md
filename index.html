@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>檔案轉 Markdown · File to Markdown（PDF、Word、Excel、PPT 批次轉換）</title>
-<meta name="description" content="免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML 批次轉換並打包 ZIP，檔案永不離開你的裝置。">
+<meta name="description" content="免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML、JPG／PNG 圖片（OCR）批次轉換並打包 ZIP，檔案永不離開你的裝置。">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="canonical" href="https://shainyhsu.github.io/file2md/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="檔案轉 Markdown · File to Markdown（PDF、Word、Excel、PPT 批次轉換）">
-<meta property="og:description" content="免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML 批次轉換並打包 ZIP，檔案永不離開你的裝置。">
+<meta property="og:description" content="免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML、JPG／PNG 圖片（OCR）批次轉換並打包 ZIP，檔案永不離開你的裝置。">
 <meta property="og:url" content="https://shainyhsu.github.io/file2md/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://shainyhsu.github.io/file2md/og.png">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shainyhsu.github.io/file2md/og.png">
 <meta name="twitter:image:alt" content="File to Markdown: batch-convert PDF, Word, Excel and PPT to Markdown; your files never leave your device">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "File to Markdown", "url": "https://shainyhsu.github.io/file2md/", "description": "免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML 批次轉換並打包 ZIP，檔案永不離開你的裝置。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "author": {"@type": "Person", "name": "Shainy Hsu", "url": "https://github.com/shainyhsu"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "File to Markdown", "url": "https://shainyhsu.github.io/file2md/", "description": "免安裝、純前端的檔案轉 Markdown 工具：PDF（含 OCR）、DOCX、PPTX、XLSX、CSV、JSON、HTML、JPG／PNG 圖片（OCR）批次轉換並打包 ZIP，檔案永不離開你的裝置。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "author": {"@type": "Person", "name": "Shainy Hsu", "url": "https://github.com/shainyhsu"}}</script>
 
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" integrity="sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
@@ -244,6 +244,32 @@
     }
     .error-msg { color: var(--danger); font-size: 0.88rem; padding: 12px 0 4px; }
 
+    /* 圖片排序（JPG／PNG 轉 MD）：拖曳把手排序，按鈕才 OCR */
+    .btn-sm { padding: 7px 14px; font-size: 0.85rem; }
+    .imgq { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px 0; margin-bottom: 20px; }
+    .imgq.show { display: block; }
+    .imgq h2 { font-size: 1.02rem; font-weight: 600; }
+    .imgq-hint { color: var(--muted); font-size: 0.85rem; margin: 4px 0 12px; }
+    .imgq-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .imgq-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .imgq-list li { display: grid; grid-template-columns: 36px 48px minmax(0, 1fr) 36px; align-items: center; gap: 8px; padding: 5px 6px 5px 2px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; }
+    .imgq-list li.dragging { position: relative; z-index: 2; border-color: var(--accent); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
+    .imgq-grip { width: 36px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .imgq-grip:hover, .imgq-grip:focus-visible, .imgq-list li.dragging .imgq-grip { color: var(--accent); background: var(--card); }
+    .imgq-list li.dragging .imgq-grip { cursor: grabbing; }
+    .imgq-thumb { position: relative; width: 48px; height: 48px; }
+    .imgq-thumb img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; display: block; background: var(--bg); -webkit-user-drag: none; }
+    .imgq-n { position: absolute; left: -4px; top: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #0a0f0c; font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+    .imgq-meta { min-width: 0; }
+    .imgq-name { font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .imgq-time { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--muted); font-size: 0.74rem; font-variant-numeric: tabular-nums; }
+    .badge.run { background: var(--pine); color: var(--muted); }
+    .imgq-del { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+    .imgq-del:hover { border-color: var(--danger); color: var(--danger); }
+    .imgq-grip:disabled, .imgq-del:disabled { opacity: 0.4; pointer-events: none; }
+    .imgq-foot { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; padding: 12px 0 14px; background: var(--card); border-radius: 0 0 14px 14px; }
+    body.imgq-dragging { -webkit-user-select: none; user-select: none; }
+
     footer a { color: inherit; }
     footer {
       margin-top: 48px;
@@ -269,6 +295,8 @@
     :root[data-theme="light"] .status.warning{background:#fbf3df;border-color:#ecdcae}
     :root[data-theme="light"] .badge.ok{background:#dff1e4}
     :root[data-theme="light"] .badge.err{background:#fbe3df}
+    :root[data-theme="light"] .imgq-n{color:#fff}
+    :root[data-theme="light"] .imgq-list li.dragging{box-shadow:0 10px 24px rgba(22,32,26,.18)}
 
     /* 寬螢幕兩欄：有轉換結果時，左欄上傳區、右欄結果清單 */
     @media (min-width: 1024px) {
@@ -278,6 +306,8 @@
       .container:has(.results.show) > .dropzone { grid-column: 1; grid-row: 2; position: sticky; top: 24px; padding: 56px 20px; }
       .container:has(.results.show) > .status { grid-column: 1; grid-row: 3; }
       .container:has(.results.show) > .results { grid-column: 2; grid-row: 2 / span 3; margin-top: 0; }
+      .container:has(.results.show) > .imgq { grid-column: 1; grid-row: 4; }
+      .container:has(.imgq.show) > .dropzone { position: relative; top: auto; }
       .file-body textarea { height: 360px; }
     }
   </style>
@@ -303,17 +333,31 @@
     <div class="dropzone" id="dropzone">
       <div class="icon">🍃</div>
       <strong data-i18n="dropTitle">拖曳檔案到這裡，或點擊選擇（可複選）</strong>
-      <p data-i18n="dropDesc">支援 PDF、DOCX、PPTX、XLSX、CSV、JSON、HTML、TXT、MD</p>
+      <p data-i18n="dropDesc">支援 PDF、DOCX、PPTX、XLSX、CSV、JSON、HTML、TXT、MD、JPG、PNG</p>
       <div class="formats">
         <span>PDF</span><span>DOCX</span><span>PPTX</span><span>XLSX</span>
         <span>CSV</span><span>JSON</span><span>HTML</span><span>TXT</span>
+        <span>JPG</span><span>PNG</span>
       </div>
       <input type="file" id="fileInput" aria-label="選擇檔案" multiple
-        accept=".pdf,.docx,.pptx,.xlsx,.xls,.csv,.tsv,.json,.xml,.html,.htm,.txt,.md,.markdown"
+        accept=".pdf,.docx,.pptx,.xlsx,.xls,.csv,.tsv,.json,.xml,.html,.htm,.txt,.md,.markdown,.jpg,.jpeg,.png"
         style="display:none" />
     </div>
 
     <div class="status" id="status"></div>
+
+    <section class="imgq" id="imgq" aria-labelledby="imgqTitle">
+      <h2 id="imgqTitle" data-i18n="imgTitle">圖片排序</h2>
+      <p class="imgq-hint" data-i18n="imgHint">按住每列左側的把手上下拖曳，或按「依拍攝時間排序」；排好後按「轉成 Markdown」，合併成一個 .md。</p>
+      <div class="imgq-tools">
+        <button class="btn btn-ghost btn-sm" id="imgSort" type="button" data-i18n="imgSort">依拍攝時間排序</button>
+      </div>
+      <ol class="imgq-list" id="imgList"></ol>
+      <div class="imgq-foot">
+        <button class="btn" id="imgGo" type="button"></button>
+        <button class="btn btn-ghost" id="imgClear" type="button" data-i18n="imgClear">清空圖片</button>
+      </div>
+    </section>
 
     <div class="results" id="results">
       <div class="toolbar">
@@ -341,7 +385,7 @@
         title: '檔案轉 Markdown',
         subtitle: '純前端轉換・支援批次・檔案永不離開裝置',
         dropTitle: '拖曳檔案到這裡，或點擊選擇（可複選）',
-        dropDesc: '支援 PDF、DOCX、PPTX、XLSX、CSV、JSON、HTML、TXT、MD',
+        dropDesc: '支援 PDF、DOCX、PPTX、XLSX、CSV、JSON、HTML、TXT、MD、JPG、PNG',
         downloadZip: '⬇ 全部打包成 ZIP',
         clearAll: '清除全部',
         footer: 'mammoth · SheetJS · PDF.js · JSZip · Turndown · Tesseract.js<br>靈感來自 Microsoft MarkItDown · 100% 本地執行<br>© 2026 Shainy Hsu · <a href="https://github.com/shainyhsu/file2md/blob/main/LICENSE" target="_blank" rel="noopener">使用條款</a> · <a href="https://shainyhsu.github.io/">所有工具</a>',
@@ -364,13 +408,28 @@
         ocrDone: 'OCR 完成',
         ocrFail: msg => `OCR 失敗：${msg}`,
         emptyContent: '內容是空的，無法下載',
-        noFiles: '沒有可下載的檔案'
+        noFiles: '沒有可下載的檔案',
+        imgTitle: '圖片排序',
+        imgHint: '按住每列左側的把手上下拖曳，或按「依拍攝時間排序」；排好後按「轉成 Markdown」，合併成一個 .md。',
+        imgSort: '依拍攝時間排序',
+        imgGo: n => `轉成 Markdown（${n} 張）`,
+        imgClear: '清空圖片',
+        imgGrip: (i, name) => `第 ${i} 張 ${name}：拖曳排序，或用上下方向鍵移動`,
+        imgTaken: '拍攝',
+        imgFileTime: '檔案時間',
+        imgRead: '已辨識',
+        imgReading: '辨識中…',
+        imgPrep: '準備 OCR…',
+        imgLoad: (i, n) => `正在讀取圖片 ${i}/${n}…`,
+        imgOcr: (i, n) => `OCR 中：第 ${i}/${n} 張…`,
+        imgNoText: '（未辨識出文字）',
+        imgBad: name => `無法讀取圖片：${name}`
       },
       en: {
         title: 'File to Markdown',
         subtitle: 'Client-side conversion · Batch support · Files never leave your device',
         dropTitle: 'Drop files here, or click to select (multiple allowed)',
-        dropDesc: 'Supports PDF, DOCX, PPTX, XLSX, CSV, JSON, HTML, TXT, MD',
+        dropDesc: 'Supports PDF, DOCX, PPTX, XLSX, CSV, JSON, HTML, TXT, MD, JPG, PNG',
         downloadZip: '⬇ Download all as ZIP',
         clearAll: 'Clear all',
         footer: 'mammoth · SheetJS · PDF.js · JSZip · Turndown · Tesseract.js<br>Inspired by Microsoft MarkItDown · 100% local<br>© 2026 Shainy Hsu · <a href="https://github.com/shainyhsu/file2md/blob/main/LICENSE" target="_blank" rel="noopener">License</a> · <a href="https://shainyhsu.github.io/">All tools</a>',
@@ -393,7 +452,22 @@
         ocrDone: 'OCR finished',
         ocrFail: msg => `OCR failed: ${msg}`,
         emptyContent: 'Empty content, cannot download',
-        noFiles: 'No files to download'
+        noFiles: 'No files to download',
+        imgTitle: 'Image order',
+        imgHint: 'Drag the handle at the left of each row, or tap “Sort by date taken”. Then tap “Convert to Markdown” to get one .md.',
+        imgSort: 'Sort by date taken',
+        imgGo: n => `Convert to Markdown (${n})`,
+        imgClear: 'Clear images',
+        imgGrip: (i, name) => `Image ${i}, ${name}: drag to reorder, or use the up and down arrow keys`,
+        imgTaken: 'Taken',
+        imgFileTime: 'File time',
+        imgRead: 'Recognized',
+        imgReading: 'Recognizing…',
+        imgPrep: 'Preparing OCR…',
+        imgLoad: (i, n) => `Loading images ${i}/${n}…`,
+        imgOcr: (i, n) => `OCR: image ${i}/${n}…`,
+        imgNoText: '(no text recognized)',
+        imgBad: name => `Can't read image: ${name}`
       }
     };
 
@@ -413,6 +487,7 @@
       document.getElementById('langToggle').title =
         lang === 'zh' ? 'Switch to English' : '切換為繁體中文';
       renderList();
+      renderImgs();
     }
 
     document.getElementById('langToggle').addEventListener('click', () => {
@@ -429,6 +504,11 @@
     const downloadAllBtn = document.getElementById('downloadAllBtn');
     const clearAllBtn = document.getElementById('clearAllBtn');
     const countLabel = document.getElementById('countLabel');
+    const imgq = document.getElementById('imgq');
+    const imgList = document.getElementById('imgList');
+    const imgSort = document.getElementById('imgSort');
+    const imgGo = document.getElementById('imgGo');
+    const imgClear = document.getElementById('imgClear');
 
     const turndown = new TurndownService({
       headingStyle: 'atx',
@@ -438,6 +518,12 @@
 
     let items = [];
     let tessWorker = null;
+    let imgs = [];        // 圖片排序清單：{ k, file, name, thumb, time, exif, text, err }
+    let imgKey = 0;
+    let imgBusy = false;  // OCR 進行中
+    let imgRun = -1;      // 正在辨識的那一列
+    let imgItem = null;   // 這批圖片的合併結果；再按一次轉換就原地更新
+    let drag = null;      // 拖曳中的列
 
     function showStatus(msg, type = 'info') {
       statusEl.textContent = msg;
@@ -543,6 +629,16 @@
       return tessWorker;
     }
 
+    // OCR 中文整理：刪掉中文字（含全形標點）之間的空格；中文旁的 , : ; ? ! 換成全形。英文、數字之間不動
+    const HAN = '\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\u3040-\\u30FF';
+    const CJK = HAN + '\\u3000-\\u303F\\uFF00-\\uFF65';
+    const OCR_GAP = new RegExp('([' + CJK + '])[ \\t]+(?=[' + CJK + '])', 'g');
+    const OCR_PUNCT = new RegExp('([' + HAN + '])[ \\t]*([,:;?!])[ \\t]*(?=[' + HAN + ']|$)', 'gm');
+    const FULLWIDTH = { ',': '，', ':': '：', ';': '；', '?': '？', '!': '！' };
+    function tidyOcr(text) {
+      return text.replace(OCR_GAP, '$1').replace(OCR_PUNCT, (m, h, p) => h + FULLWIDTH[p]).replace(OCR_GAP, '$1');
+    }
+
     async function renderPageToCanvas(page, scale) {
       const viewport = page.getViewport({ scale });
       const canvas = document.createElement('canvas');
@@ -607,7 +703,7 @@
         const canvas = await renderPageToCanvas(page, scale);
         try {
           const { data } = await worker.recognize(canvas);
-          const cleaned = (data && data.text ? data.text : '').trim();
+          const cleaned = tidyOcr((data && data.text ? data.text : '').trim());
           if (cleaned) ocrPages.push(cleaned);
         } catch (pageErr) {
           console.warn('OCR page failed', i, pageErr);
@@ -762,7 +858,292 @@
       if (fileInput.files.length) processFiles([...fileInput.files]);
     });
 
+    // ── 圖片（JPG／PNG）轉 MD：先排序，按鈕才 OCR；已辨識的不重跑；合併成一個 .md ──
+    const GRIP = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
+    const XMARK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const IMG_MAX = 2400; // OCR 前把長邊縮到這個像素以內
+    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+    function isImage(file) {
+      return /^(jpe?g|png)$/.test(file.name.split('.').pop().toLowerCase()) || /^image\/(jpeg|png)$/.test(file.type);
+    }
+
+    function fmtTime(ms) {
+      const d = new Date(ms), p = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+        p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    }
+
+    // EXIF 拍攝時間（DateTimeOriginal，沒有就 DateTimeDigitized）：JPEG 讀 APP1，PNG 讀 eXIf；讀不到回 null
+    async function readTakenTime(file) {
+      try {
+        const v = new DataView(await file.slice(0, 262144).arrayBuffer());
+        let tiff = -1;
+        if (v.getUint16(0) === 0xFFD8) {
+          for (let o = 2; o + 10 <= v.byteLength;) {
+            const m = v.getUint16(o);
+            if ((m & 0xFF00) !== 0xFF00 || m === 0xFFDA) break;
+            if (m === 0xFFE1 && v.getUint32(o + 4) === 0x45786966) { tiff = o + 10; break; }
+            o += 2 + v.getUint16(o + 2);
+          }
+        } else if (v.getUint32(0) === 0x89504E47) {
+          for (let o = 8; o + 8 <= v.byteLength;) {
+            const type = v.getUint32(o + 4);
+            if (type === 0x65584966) { tiff = o + 8; break; }
+            if (type === 0x49444154) break;
+            o += 12 + v.getUint32(o);
+          }
+        }
+        if (tiff < 0) return null;
+        const le = v.getUint16(tiff) === 0x4949;
+        const u16 = o => v.getUint16(tiff + o, le), u32 = o => v.getUint32(tiff + o, le);
+        const find = (ifd, tag) => {
+          for (let i = 0, n = u16(ifd); i < n; i++) if (u16(ifd + 2 + i * 12) === tag) return ifd + 2 + i * 12;
+          return -1;
+        };
+        const ptr = find(u32(4), 0x8769);
+        if (ptr < 0) return null;
+        const sub = u32(ptr + 8);
+        let e = find(sub, 0x9003);
+        if (e < 0) e = find(sub, 0x9004);
+        if (e < 0) return null;
+        let s = '';
+        for (let i = 0, at = u32(e + 8); i < 19; i++) s += String.fromCharCode(v.getUint8(tiff + at + i));
+        const m = /^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)$/.exec(s);
+        if (!m || +m[1] < 1971) return null;
+        const ms = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime();
+        return isNaN(ms) ? null : ms;
+      } catch (e) { return null; }
+    }
+
+    // 圖片畫到畫布（瀏覽器會依 EXIF 轉正）：max＝長邊上限，square＝裁成正方形縮圖
+    function drawImg(file, max, square) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+          if (square) { const s = Math.min(sw, sh); sx = (sw - s) / 2; sy = (sh - s) / 2; sw = sh = s; }
+          const k = Math.min(1, max / Math.max(sw, sh));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(sw * k));
+          c.height = Math.max(1, Math.round(sh * k));
+          const ctx = c.getContext('2d', { alpha: false });
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(t('imgBad', file.name))); };
+        img.src = url;
+      });
+    }
+
+    async function makeThumb(file) {
+      const c = await drawImg(file, 96, true);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+      c.width = c.height = 0;
+      return blob ? URL.createObjectURL(blob) : '';
+    }
+
+    async function addImages(files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        showStatus(t('imgLoad', i + 1, files.length), 'info');
+        try {
+          const thumb = await makeThumb(file);
+          const taken = await readTakenTime(file);
+          imgs.push({ k: ++imgKey, file, name: file.name, thumb, time: taken != null ? taken : file.lastModified, exif: taken != null, text: null, err: null });
+          renderImgs();
+        } catch (err) {
+          console.error(err);
+          items.push({ name: file.name, md: '', error: err.message || String(err) });
+          renderList();
+        }
+      }
+      hideStatus();
+    }
+
+    function renderImgs() {
+      if (drag) return; // 拖曳結束時會重畫
+      imgq.classList.toggle('show', imgs.length > 0);
+      imgSort.disabled = imgBusy || imgs.length < 2;
+      imgGo.disabled = imgBusy || !imgs.length;
+      imgClear.disabled = imgBusy;
+      if (!imgBusy) imgGo.textContent = t('imgGo', imgs.length);
+      const dis = imgBusy ? ' disabled' : '';
+      imgList.replaceChildren(...imgs.map((it, i) => {
+        const li = document.createElement('li');
+        li.dataset.k = it.k;
+        const state = i === imgRun ? '<span class="badge run">' + t('imgReading') + '</span>'
+          : it.err ? '<span class="badge err">' + t('failed') + '</span>'
+          : it.text != null ? '<span class="badge ok">' + t('imgRead') + '</span>' : '';
+        li.innerHTML =
+          '<button type="button" class="imgq-grip" data-i="' + i + '" aria-label="' + escapeHtml(t('imgGrip', i + 1, it.name)) + '"' + dis + '>' + GRIP + '</button>' +
+          '<div class="imgq-thumb">' + (it.thumb ? '<img src="' + it.thumb + '" alt="" width="48" height="48" draggable="false">' : '') +
+            '<span class="imgq-n" aria-hidden="true">' + (i + 1) + '</span></div>' +
+          '<div class="imgq-meta"><div class="imgq-name">' + escapeHtml(it.name) + '</div>' +
+            '<div class="imgq-time"><span>' + t(it.exif ? 'imgTaken' : 'imgFileTime') + ' ' + fmtTime(it.time) + '</span>' + state + '</div></div>' +
+          '<button type="button" class="imgq-del" data-i="' + i + '" aria-label="' + escapeHtml(t('remove') + ' ' + it.name) + '"' + dis + '>' + XMARK + '</button>';
+        return li;
+      }));
+    }
+
+    async function convertImages() {
+      if (imgBusy || !imgs.length) return;
+      imgBusy = true;
+      renderImgs();
+      imgGo.textContent = t('imgPrep');
+      try {
+        let worker;
+        try { worker = await getTessWorker(); }
+        catch (err) { throw new Error(t('ocrFail', err.message || String(err))); }
+        for (let i = 0; i < imgs.length; i++) {
+          const it = imgs[i];
+          if (it.text != null) continue; // 已辨識的不重跑
+          imgRun = i;
+          renderImgs();
+          imgGo.textContent = t('imgOcr', i + 1, imgs.length);
+          showStatus(t('imgOcr', i + 1, imgs.length), 'info');
+          let c = null;
+          try {
+            c = await drawImg(it.file, IMG_MAX, false);
+            const { data } = await worker.recognize(c);
+            it.text = tidyOcr((data && data.text ? data.text : '').trim());
+            it.err = null;
+          } catch (err) {
+            console.warn('OCR image failed', it.name, err);
+            it.err = err.message || String(err);
+          }
+          if (c) c.width = c.height = 0;
+        }
+        imgRun = -1;
+        const many = imgs.length > 1;
+        const md = imgs.map((it, i) => {
+          const body = it.text || '> ' + (it.err ? t('ocrFail', it.err) : t('imgNoText'));
+          return many ? '## ' + (i + 1) + '. ' + it.name + '\n\n' + body : body;
+        }).join('\n\n');
+        const base = n => n.replace(/\.[^.]+$/, '');
+        const name = base(imgs[0].name) + (many ? '-' + base(imgs[imgs.length - 1].name) : '') + '.md';
+        const ok = imgs.some(it => it.text);
+        const item = ok ? { name, md }
+          : { name, md: '', error: t('ocrFail', lang === 'zh' ? '未能辨識出文字' : 'No text recognized') };
+        const at = items.indexOf(imgItem);
+        if (at >= 0) items[at] = item; else items.push(item);
+        imgItem = item;
+        renderList();
+        const card = fileList.children[items.indexOf(item)];
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showStatus(ok ? t('ocrDone') : item.error, ok ? 'success' : 'error');
+        setTimeout(hideStatus, 2500);
+      } catch (err) {
+        console.error(err);
+        showStatus(err.message || String(err), 'error');
+      } finally {
+        imgBusy = false;
+        imgRun = -1;
+        renderImgs();
+      }
+    }
+
+    imgGo.addEventListener('click', convertImages);
+    imgSort.addEventListener('click', () => {
+      imgs.sort((a, b) => (a.time - b.time) || collator.compare(a.name, b.name));
+      renderImgs();
+    });
+    imgClear.addEventListener('click', () => {
+      imgs.forEach(it => { if (it.thumb) URL.revokeObjectURL(it.thumb); });
+      imgs = [];
+      imgItem = null;
+      renderImgs();
+    });
+    imgList.addEventListener('click', e => {
+      const del = e.target.closest('.imgq-del');
+      if (!del || imgBusy) return;
+      const i = +del.dataset.i;
+      const [it] = imgs.splice(i, 1);
+      if (it && it.thumb) URL.revokeObjectURL(it.thumb);
+      renderImgs();
+      const next = imgList.querySelector('.imgq-del[data-i="' + Math.min(i, imgs.length - 1) + '"]');
+      if (next) next.focus();
+    });
+    // 鍵盤：把手上按上下方向鍵移動一格
+    imgList.addEventListener('keydown', e => {
+      const grip = e.target.closest('.imgq-grip');
+      if (!grip || imgBusy || drag) return;
+      const i = +grip.dataset.i;
+      const j = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : -1;
+      if (j < 0 || j >= imgs.length) return;
+      e.preventDefault();
+      [imgs[i], imgs[j]] = [imgs[j], imgs[i]];
+      renderImgs();
+      const g = imgList.querySelector('.imgq-grip[data-i="' + j + '"]');
+      if (g) g.focus();
+    });
+
+    // 拖曳：按住把手（滑鼠、觸控、觸控筆都走 Pointer Events），指標由清單本身捕捉，列可以自由搬動
+    function midY(el) { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }
+    function dragMove() {
+      const li = drag.li, y = drag.y;
+      let s;
+      while ((s = li.previousElementSibling) && y < midY(s)) imgList.insertBefore(li, s);
+      while ((s = li.nextElementSibling) && y > midY(s)) imgList.insertBefore(s, li);
+      li.style.transform = '';
+      li.style.transform = 'translateY(' + (y - drag.off - li.getBoundingClientRect().top) + 'px)';
+    }
+    function dragTick() {
+      if (!drag) return;
+      const edge = 64, y = drag.y, h = window.innerHeight;
+      const v = y < edge ? -Math.ceil((edge - y) / 5) : y > h - edge ? Math.ceil((y - h + edge) / 5) : 0;
+      if (v) {
+        const before = window.scrollY;
+        window.scrollBy(0, v);
+        if (window.scrollY !== before) dragMove();
+      }
+      drag.raf = requestAnimationFrame(dragTick);
+    }
+    function dragEnd(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const li = drag.li, id = drag.id;
+      cancelAnimationFrame(drag.raf);
+      drag = null;
+      li.style.transform = '';
+      li.classList.remove('dragging');
+      document.body.classList.remove('imgq-dragging');
+      try { imgList.releasePointerCapture(id); } catch (err) {}
+      const order = [...imgList.children].map(n => +n.dataset.k);
+      const byKey = new Map(imgs.map(it => [it.k, it]));
+      const moved = order.map(k => byKey.get(k)).filter(Boolean);
+      imgs = moved.concat(imgs.filter(it => !order.includes(it.k)));
+      renderImgs();
+    }
+    imgList.addEventListener('pointerdown', e => {
+      const grip = e.target.closest('.imgq-grip');
+      if (!grip || imgBusy || drag || e.button !== 0) return;
+      e.preventDefault();
+      const li = grip.closest('li');
+      try { imgList.setPointerCapture(e.pointerId); } catch (err) {}
+      drag = { li, id: e.pointerId, y: e.clientY, off: e.clientY - li.getBoundingClientRect().top, raf: 0 };
+      li.classList.add('dragging');
+      document.body.classList.add('imgq-dragging');
+      drag.raf = requestAnimationFrame(dragTick);
+    });
+    imgList.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      e.preventDefault();
+      drag.y = e.clientY;
+      dragMove();
+    });
+    imgList.addEventListener('pointerup', dragEnd);
+    imgList.addEventListener('pointercancel', dragEnd);
+    imgList.addEventListener('lostpointercapture', dragEnd);
+
     async function processFiles(files) {
+      const pics = files.filter(isImage);
+      files = files.filter(f => !isImage(f));
+      if (pics.length) await addImages(pics);
+      if (!files.length) { fileInput.value = ''; return; }
       showStatus(t('converting', files.length), 'info');
       results.classList.add('show');
 

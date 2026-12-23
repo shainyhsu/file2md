@@ -51,7 +51,7 @@ Convert common office and text files, photos and screenshots to Markdown right i
 
 ## Notes
 
-OCR quality on scanned PDFs and photos depends on image clarity and fonts. The first OCR run downloads language data, so it is slower. Proofread important documents.
+OCR quality on scanned PDFs and photos depends on image clarity and fonts. OCR text is tidied for Chinese: spaces between Chinese characters are removed, and , : ; ? ! next to Chinese become full-width; English and numbers are left as they are. The first OCR run downloads language data, so it is slower. Proofread important documents.
 
 ## License
 
@@ -61,7 +61,7 @@ Copyright (c) 2026 Shainy Hsu. All rights reserved. See [LICENSE](LICENSE).
 
 Newest first. Times are Taiwan time (UTC+8). Also kept in [CHANGELOG.md](CHANGELOG.md).
 
-- V21 | 2026-12-23 20:40 | Added JPG and PNG: photos and screenshots are read with OCR (Traditional Chinese + English); several images can be put in order by dragging or by date taken, then come out as one .md, one section per image.
+- V21 | 2026-12-23 20:24 | Added JPG and PNG: photos and screenshots are read with OCR and can be put in order by dragging or by date taken, then come out as one .md, one section per image; Chinese OCR text (photos and scanned PDFs) no longer has spaces between characters.
 - V20 | 2026-12-05 21:47 | The Excel reader SheetJS goes from 0.18.5 to 0.20.3, which fixes two known security flaws (CVE-2023-30533, CVE-2024-22363); it now loads from cdn.sheetjs.com, still pinned and checked with Subresource Integrity. Output unchanged.
 - V19 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
 - V18 | 2026-11-25 09:01 | The five converter libraries are checked with Subresource Integrity, so the early connection to jsDelivr is now reused (one connection fewer per visit); the file list is cleared with replaceChildren() instead of innerHTML. Layout and output unchanged.

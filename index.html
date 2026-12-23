@@ -629,6 +629,16 @@
       return tessWorker;
     }
 
+    // OCR 中文整理：刪掉中文字（含全形標點）之間的空格；中文旁的 , : ; ? ! 換成全形。英文、數字之間不動
+    const HAN = '\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\u3040-\\u30FF';
+    const CJK = HAN + '\\u3000-\\u303F\\uFF00-\\uFF65';
+    const OCR_GAP = new RegExp('([' + CJK + '])[ \\t]+(?=[' + CJK + '])', 'g');
+    const OCR_PUNCT = new RegExp('([' + HAN + '])[ \\t]*([,:;?!])[ \\t]*(?=[' + HAN + ']|$)', 'gm');
+    const FULLWIDTH = { ',': '，', ':': '：', ';': '；', '?': '？', '!': '！' };
+    function tidyOcr(text) {
+      return text.replace(OCR_GAP, '$1').replace(OCR_PUNCT, (m, h, p) => h + FULLWIDTH[p]).replace(OCR_GAP, '$1');
+    }
+
     async function renderPageToCanvas(page, scale) {
       const viewport = page.getViewport({ scale });
       const canvas = document.createElement('canvas');
@@ -693,7 +703,7 @@
         const canvas = await renderPageToCanvas(page, scale);
         try {
           const { data } = await worker.recognize(canvas);
-          const cleaned = (data && data.text ? data.text : '').trim();
+          const cleaned = tidyOcr((data && data.text ? data.text : '').trim());
           if (cleaned) ocrPages.push(cleaned);
         } catch (pageErr) {
           console.warn('OCR page failed', i, pageErr);
@@ -1000,7 +1010,7 @@
           try {
             c = await drawImg(it.file, IMG_MAX, false);
             const { data } = await worker.recognize(c);
-            it.text = (data && data.text ? data.text : '').trim();
+            it.text = tidyOcr((data && data.text ? data.text : '').trim());
             it.err = null;
           } catch (err) {
             console.warn('OCR image failed', it.name, err);

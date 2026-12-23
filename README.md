@@ -1,6 +1,6 @@
 # File to Markdown (file2md)
 
-Convert common office and text files to Markdown right in your browser. Batch-friendly, no install, and your files never leave your device.
+Convert common office and text files, photos and screenshots to Markdown right in your browser. Batch-friendly, no install, and your files never leave your device.
 
 **Live demo:** https://shainyhsu.github.io/file2md/
 
@@ -11,6 +11,7 @@ Convert common office and text files to Markdown right in your browser. Batch-fr
 - Per file: preview, copy to clipboard, download `.md`, or remove
 - Download all results as one ZIP, or clear everything
 - Scanned PDFs without a text layer fall back to OCR (Traditional Chinese + English)
+- Photos and screenshots (JPG, PNG) are read with OCR too: put several in order by dragging or by date taken, and they come out as one `.md`
 - Traditional Chinese / English interface (globe icon, top-right; Chinese by default)
 - Light / dark theme toggle (top-right, dark by default; your choice is remembered)
 - Two-column layout on wide screens (upload on the left, results on the right)
@@ -23,6 +24,7 @@ Convert common office and text files to Markdown right in your browser. Batch-fr
 | Documents | PDF, DOCX, PPTX |
 | Spreadsheets | XLSX, XLS, CSV, TSV |
 | Text | HTML/HTM, TXT, MD, JSON, XML |
+| Images | JPG/JPEG, PNG |
 
 - **PDF:** extracts the text layer when present; otherwise OCR with Tesseract.js (Traditional Chinese + English), with page-by-page progress
 - **DOCX:** converted via mammoth and Turndown
@@ -31,12 +33,14 @@ Convert common office and text files to Markdown right in your browser. Batch-fr
 - **CSV / TSV:** converted to a Markdown table
 - **HTML:** converted with Turndown
 - **JSON / XML:** wrapped in a code block (JSON is pretty-printed)
+- **JPG / PNG:** listed first under Image order, so you can put them in order: drag the handle at the left of a row, or sort by date taken (the photo's EXIF time; the file's time when there is none). **Convert to Markdown** then runs OCR with Tesseract.js (Traditional Chinese + English) and joins them into one `.md`, with a `## N. file name` heading per image. Images already read are not read again when you reorder and convert once more.
 
 ## How to use
 
 1. Open the site
 2. Drop or select one or more files
-3. Preview, copy, or download each `.md`; use "Download all as ZIP" for a batch
+3. Photos and screenshots go to the Image order list first: drag them into order or sort by date taken, then tap **Convert to Markdown**
+4. Preview, copy, or download each `.md`; use "Download all as ZIP" for a batch
 
 ## Tech
 
@@ -47,7 +51,7 @@ Convert common office and text files to Markdown right in your browser. Batch-fr
 
 ## Notes
 
-OCR quality on scanned PDFs depends on image clarity and fonts. The first OCR run downloads language data, so it is slower. Proofread important documents.
+OCR quality on scanned PDFs and photos depends on image clarity and fonts. The first OCR run downloads language data, so it is slower. Proofread important documents.
 
 ## License
 
@@ -57,6 +61,7 @@ Copyright (c) 2026 Shainy Hsu. All rights reserved. See [LICENSE](LICENSE).
 
 Newest first. Times are Taiwan time (UTC+8). Also kept in [CHANGELOG.md](CHANGELOG.md).
 
+- V21 | 2026-12-23 20:40 | Added JPG and PNG: photos and screenshots are read with OCR (Traditional Chinese + English); several images can be put in order by dragging or by date taken, then come out as one .md, one section per image.
 - V20 | 2026-12-05 21:47 | The Excel reader SheetJS goes from 0.18.5 to 0.20.3, which fixes two known security flaws (CVE-2023-30533, CVE-2024-22363); it now loads from cdn.sheetjs.com, still pinned and checked with Subresource Integrity. Output unchanged.
 - V19 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
 - V18 | 2026-11-25 09:01 | The five converter libraries are checked with Subresource Integrity, so the early connection to jsDelivr is now reused (one connection fewer per visit); the file list is cleared with replaceChildren() instead of innerHTML. Layout and output unchanged.
